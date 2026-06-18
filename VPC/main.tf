@@ -20,12 +20,12 @@ resource "aws_subnet" "public_subnet" {
 
   for_each = var.public_subnets
   vpc_id                  = aws_vpc.vpc_dev.id
-  cidr_block              = var.vpc_cidr
+  cidr_block              = each.value
   map_public_ip_on_launch = true # Automatically assign public IPs to instances launched in this subnet
   availability_zone       = data.aws_availability_zones.available_zones.names[index(keys(var.public_subnets), each.key)] 
   # Specify the availability zone for the subnet
   tags = {
-    Name        = "public-subnet"
+    Name        = "public-subnet-${each.key}"
     terraform   = "true"
     environment = "dev"
   }
